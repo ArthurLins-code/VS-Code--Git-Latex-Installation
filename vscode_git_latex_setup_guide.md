@@ -7,9 +7,9 @@ By the end of this guide you will have a fully working environment on your Windo
 - Edit and run R scripts alongside your LaTeX projects.
 - Collaborate with co-authors through GitHub, with a visual interface that requires no command-line expertise.
 
-You do not need to abandon RStudio. Think of VS Code as a companion: it excels at LaTeX editing, Git integration, and working across multiple languages in one window. For heavy R work — interactive data exploration, plotting, package development — RStudio remains an excellent choice. Many researchers keep both open and use whichever fits the task at hand.
+If you already use RStudio, you do not need to abandon it. Think of VS Code as a companion: it excels at LaTeX editing, Git integration, and working across multiple languages in one window. For heavy R work — interactive data exploration, plotting, package development — RStudio remains an excellent choice. Many researchers keep both open and use whichever fits the task at hand.
 
-This guide assumes you are running Windows 10 or Windows 11 (64-bit) and that you already have R and RStudio installed. Everything else, we will set up together, step by step.
+This guide assumes you are running Windows 10 or Windows 11 (64-bit) and starts from scratch. If you want to use R in VS Code (Section 8.1), install R first from https://cran.r-project.org. RStudio is optional: nothing here depends on it.
 
 ---
 
@@ -22,10 +22,8 @@ Here is everything you will install, in order. Budget roughly 60 to 90 minutes f
 3. **GitHub Desktop** — a visual interface for Git (~5 minutes)
 4. **Visual Studio Code (VS Code)** — your new code and LaTeX editor (~5 minutes)
 5. **MiKTeX** — the LaTeX distribution that compiles your `.tex` files (~15 minutes, depending on download speed)
-6. **Strawberry Perl** *(optional)* — only needed if you want to use the `latexmk` build tool (~5 minutes)
+6. **Strawberry Perl** *(recommended)* — runs `latexmk`, the default LaTeX build tool in VS Code (~5 minutes)
 7. **VS Code extensions** — add-ons that teach VS Code about R, LaTeX, and Git (~10 minutes)
-
-After the installations, three short tutorials will walk you through your first real tasks.
 
 ---
 
@@ -58,11 +56,11 @@ The installer has many screens. Here are the recommended choices:
 7. **Configuring the line ending conversions** — select **"Checkout Windows-style, commit Unix-style line endings"**. This is the safest option for collaborating across operating systems.
 8. **Configuring the terminal emulator** — select **"Use Windows' default console window"**.
 9. **Default behavior of `git pull`** — leave the default (fast-forward or merge).
-10. **Choose a credential helper** — select **"Git Credential Manager"**. This saves your GitHub password so you do not have to type it repeatedly.
+10. **Choose a credential helper** — select **"Git Credential Manager"**. The first time you connect to GitHub, it opens your browser to sign in, then remembers you.
 11. **Configuring extra options** — leave the defaults.
 12. Click **Install** and wait for it to finish.
 
-> **Note:** If your antivirus software (Windows Defender or a third-party product) flags the installer or slows it down, this is a false positive. Git for Windows is safe. You may need to click "Allow" or temporarily pause real-time scanning.
+> **Note:** If your antivirus software (Windows Defender or a third-party product) flags the installer, first check that you downloaded it from the official site above. If you did, the warning is most likely a false positive; see the Troubleshooting section.
 
 ### A Brief Introduction to PowerShell
 
@@ -92,7 +90,7 @@ You should see output similar to:
 git version 2.43.0.windows.1
 ```
 
-The exact version number does not matter as long as you see a version rather than an error message. If you see something like "'git' is not recognized as an internal or external command," Git did not install correctly or was not added to your PATH — try restarting your computer and running the command again.
+The exact version number does not matter as long as you see a version rather than an error message. If you see an error saying that the term 'git' is not recognized, Git did not install correctly or was not added to your PATH — try restarting your computer and running the command again.
 
 ### Initial Configuration
 
@@ -252,7 +250,7 @@ Run the downloaded installer:
 2. **Installation scope** — select **"Install MiKTeX only for me"**. Installing for just your user account avoids permission issues later.
 3. **Installation directory** — leave the default unless you have a reason to change it.
 4. **Preferred paper size** — select **Letter** (US) or **A4** (international), depending on your usual document format.
-5. **Install missing packages on-the-fly** — this is the key setting. Select **"Yes"**. This means that when you compile a document that needs a package you do not have, MiKTeX will download and install it automatically. This saves you from hunting down packages manually.
+5. **Install missing packages on-the-fly** — this is the key setting. Select **"Always"** (some versions of the installer call it **"Yes"**). This means that when you compile a document that needs a package you do not have, MiKTeX will download and install it automatically. This saves you from hunting down packages manually.
 6. Click **Start** and wait for the installation to complete. This may take 10 to 15 minutes.
 
 > **Note:** After installation, MiKTeX may prompt you to run an update. Go ahead and do this — open **MiKTeX Console** from the Start menu, go to the **Updates** tab, and click **Check for updates**, then **Update now** if updates are available.
@@ -271,7 +269,7 @@ You should see output that starts with something like:
 MiKTeX-pdfTeX 4.10 (MiKTeX 23.10)
 ```
 
-If you see "'pdflatex' is not recognized," MiKTeX may not be on your PATH yet. Try the following:
+If you see an error saying that the term 'pdflatex' is not recognized, MiKTeX may not be on your PATH yet. Try the following:
 
 1. Open **MiKTeX Console** from the Start menu.
 2. Go to **Settings** and look for a PATH-related option or click **Refresh PATH**.
@@ -281,13 +279,13 @@ If it still does not work, restart your computer and try once more. Occasionally
 
 ---
 
-## Strawberry Perl (Optional)
+## Strawberry Perl (Recommended)
 
 ### Purpose
 
-Strawberry Perl is a Windows distribution of the Perl programming language. You only need it if you plan to use **`latexmk`**, a popular build tool that automates multi-pass LaTeX compilation (compiling your document, running BibTeX, then compiling again, and so on). The LaTeX Workshop extension in VS Code can use `latexmk` as its default build recipe.
+Strawberry Perl is a Windows distribution of the Perl programming language. You need it to run **`latexmk`**, a popular build tool that automates multi-pass LaTeX compilation (compiling your document, running BibTeX, then compiling again, and so on). The LaTeX Workshop extension in VS Code uses `latexmk` by default.
 
-If you are not sure whether you need this, you can skip it for now and come back later. The LaTeX Workshop extension also supports a simpler recipe that uses `pdflatex` directly, without Perl.
+If you are not sure, install it: LaTeX will then work in VS Code with no extra configuration. You can skip it, but you will need to change a setting, as explained in Section 8.2.
 
 ### Download
 
@@ -329,7 +327,13 @@ Extensions are add-ons that give VS Code new capabilities. Below are the extensi
 
 **Configuration:**
 
-After installing, you need to tell VS Code where R is on your computer:
+Code completion needs an R package called `languageserver`. Open R and run:
+
+```r
+install.packages("languageserver")
+```
+
+Then tell VS Code where R is on your computer:
 
 1. Press `Ctrl + ,` to open Settings.
 2. Search for `r.rterm.windows`.
@@ -337,7 +341,7 @@ After installing, you need to tell VS Code where R is on your computer:
    ```
    C:\Program Files\R\R-4.3.2\bin\x64\R.exe
    ```
-   Adjust the version number to match what you have installed. You can find the correct path by opening RStudio, going to **Tools > Global Options > General**, and looking at the "R version" path.
+   Adjust the version number to match what you have installed. To find it, open **File Explorer**, go to `C:\Program Files\R\`, and look for your version folder.
 
 > **Note:** If VS Code cannot find R, the most common fix is correcting this path. See the Troubleshooting section at the end of this guide.
 
@@ -349,25 +353,22 @@ After installing, you need to tell VS Code where R is on your computer:
 
 **Configuration:**
 
-LaTeX Workshop works out of the box with MiKTeX for basic documents. However, you may want to adjust the build recipe:
+How you set this up depends on whether you installed Strawberry Perl:
 
-1. Press `Ctrl + ,` to open Settings.
-2. Search for `latex-workshop.latex.recipe.default`.
-3. If you installed Strawberry Perl and `latexmk` is available, the default recipe (`latexmk`) will work automatically.
-4. If you did **not** install Perl, change the default recipe to use `pdflatex` directly:
-   - Search for `latex-workshop.latex.recipes` in Settings.
-   - You can add or reorder recipes. A simple recipe using only `pdflatex` looks like this in your `settings.json`:
+- **With Perl:** there is nothing to change. LaTeX Workshop uses `latexmk` by default, which also takes care of bibliographies.
+- **Without Perl:** the default recipe will fail, so replace it with recipes that call `pdflatex` directly. Press `Ctrl + Shift + P`, choose **Preferences: Open User Settings (JSON)**, and add this inside the outer braces (separate it from other settings with a comma):
 
-   ```json
-   "latex-workshop.latex.recipes": [
-       {
-           "name": "pdflatex",
-           "tools": ["pdflatex"]
-       }
-   ]
-   ```
+  ```json
+  "latex-workshop.latex.recipes": [
+      { "name": "pdflatex", "tools": ["pdflatex"] },
+      { "name": "pdflatex + bibtex",
+        "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"] }
+  ]
+  ```
 
-> **Note:** You can also set LaTeX Workshop to build your document every time you save the file. Search for `latex-workshop.latex.autoBuild.run` in Settings and set it to `onSave`.
+  The first recipe is the default. When your document has BibTeX citations, press `Ctrl + Shift + P`, choose **LaTeX Workshop: Build with recipe**, and pick the second one.
+
+**Compiling and viewing:** open a `.tex` file and save it. LaTeX Workshop compiles it automatically whenever the file changes. Press `Ctrl + Alt + B` to compile manually and `Ctrl + Alt + V` to open the PDF inside VS Code.
 
 ### GitLens (eamodio.gitlens)
 
@@ -413,69 +414,6 @@ After installing, VS Code will show a notification asking you to sign in to GitH
 
 ---
 
-## First-Use Workflows
-
-Now that everything is installed, let's put it to use. These three short tutorials will help you verify that your setup works and give you confidence with the basic workflows.
-
-### Workflow 1: Clone a GitHub Repository and Open It in VS Code
-
-"Cloning" means downloading a copy of a repository from GitHub to your computer, with its full history intact.
-
-1. Open **GitHub Desktop**.
-2. Click **File > Clone Repository** (or press `Ctrl + Shift + O`).
-3. Click the **URL** tab.
-4. Paste the following URL into the "Repository URL" field — this is a small public test repository:
-   ```
-   https://github.com/octocat/Hello-World
-   ```
-5. Under "Local Path," choose a folder on your computer where you want to save it (for example, `C:\Users\YourName\Documents\GitHub`).
-6. Click **Clone**. GitHub Desktop will download the repository.
-7. Once the clone finishes, click **Open in Visual Studio Code** (or go to **Repository > Open in Visual Studio Code**).
-8. VS Code opens with the repository's files in the Explorer side panel. You can click on any file to view and edit it.
-
-You have just cloned your first repository. Any changes you make locally can be committed and pushed back to GitHub using GitHub Desktop.
-
-### Workflow 2: Compile a LaTeX Document in VS Code
-
-1. Open VS Code (you can use `Ctrl + N` to create a new file).
-2. Click **File > Save As** and save the file with the name `test.tex` in any folder you like.
-3. Paste the following minimal LaTeX document into the file:
-
-   ```latex
-   \documentclass{article}
-   \begin{document}
-   Hello, \LaTeX! This is my first document compiled from VS Code.
-   \end{document}
-   ```
-
-4. Save the file (`Ctrl + S`).
-5. LaTeX Workshop should automatically compile the document. You will see activity in the bottom status bar. If it does not compile automatically, press `Ctrl + Alt + B` to trigger a build.
-6. Once compilation finishes, press `Ctrl + Alt + V` to open the PDF preview panel inside VS Code. You should see a PDF with the text "Hello, LaTeX! This is my first document compiled from VS Code."
-7. Try editing the text (for example, change "first" to "second"), save the file, and watch the PDF update.
-
-If compilation fails, check the "Problems" panel at the bottom of VS Code (press `Ctrl + Shift + M`). The most common issue is a missing LaTeX package, which MiKTeX should offer to install automatically. See the Troubleshooting section below if you run into difficulties.
-
-### Workflow 3: Run an R Script in VS Code
-
-1. Open VS Code.
-2. Create a new file and save it as `test.R`.
-3. Type the following R code:
-
-   ```r
-   message("Hello from R in VS Code!")
-   x <- 1:10
-   mean(x)
-   ```
-
-4. Place your cursor on the first line.
-5. Press `Ctrl + Enter` to send that line to the R terminal. An R terminal should open in the bottom panel, and you will see the output: `Hello from R in VS Code!`
-6. Move to the next line and press `Ctrl + Enter` again. Repeat for the third line. You should see `[1] 5.5` as the result.
-7. To select and run all lines at once, press `Ctrl + A` (select all) and then `Ctrl + Enter`.
-
-If R does not start, VS Code may not know where to find it. See the Troubleshooting section for instructions on setting the R path.
-
----
-
 ## Troubleshooting
 
 ### LaTeX Package Not Found
@@ -484,8 +422,8 @@ If R does not start, VS Code may not know where to find it. See the Troubleshoot
 
 **Solution:**
 
-1. If MiKTeX's on-the-fly installation is enabled (as recommended during setup), it should prompt you to install the missing package. Click **Install** when the dialog appears.
-2. If no dialog appears, open **MiKTeX Console** from the Start menu.
+1. If you chose to always install missing packages during setup, MiKTeX downloads them without asking. Check your internet connection and compile again. If you chose "Ask me first", click **Install** when the dialog appears.
+2. If the error continues, open **MiKTeX Console** from the Start menu.
 3. Go to the **Packages** tab.
 4. Search for the package name (without the `.sty` extension).
 5. Right-click the package and select **Install**.
@@ -513,9 +451,9 @@ If the package still cannot be found, try running the MiKTeX update first (Updat
    gh auth login
    ```
    Follow the prompts to authenticate through your browser.
-3. If you are using Git from the command line and it keeps asking for your password, make sure Git Credential Manager is installed (it should be if you followed the Git installation steps above). You can verify by running:
+3. If you are using Git from the command line and it keeps asking you to sign in, make sure Git Credential Manager is installed (it should be if you followed the Git installation steps above). You can verify by running:
    ```powershell
-   git config --global credential.helper
+   git config credential.helper
    ```
    It should say `manager` or `manager-core`.
 
