@@ -22,7 +22,7 @@ Here is everything you will install, in order. Budget roughly 60 to 90 minutes f
 3. **GitHub Desktop** — a visual interface for Git (~5 minutes)
 4. **Visual Studio Code (VS Code)** — your new code and LaTeX editor (~5 minutes)
 5. **MiKTeX** — the LaTeX distribution that compiles your `.tex` files (~15 minutes, depending on download speed)
-6. **Strawberry Perl** *(recommended)* — runs `latexmk`, the default LaTeX build tool in VS Code (~5 minutes)
+6. **Strawberry Perl** — runs `latexmk`, the default LaTeX build tool in VS Code (~5 minutes)
 7. **VS Code extensions** — add-ons that teach VS Code about R, LaTeX, and Git (~10 minutes)
 
 ---
@@ -279,13 +279,13 @@ If it still does not work, restart your computer and try once more. Occasionally
 
 ---
 
-## Strawberry Perl (Recommended)
+## Strawberry Perl
 
 ### Purpose
 
 Strawberry Perl is a Windows distribution of the Perl programming language. You need it to run **`latexmk`**, a popular build tool that automates multi-pass LaTeX compilation (compiling your document, running BibTeX, then compiling again, and so on). The LaTeX Workshop extension in VS Code uses `latexmk` by default.
 
-If you are not sure, install it: LaTeX will then work in VS Code with no extra configuration. You can skip it, but you will need to change a setting, as explained in Section 8.2.
+Do not skip this step: without Perl, LaTeX documents will not compile in VS Code with the setup in this guide.
 
 ### Download
 
@@ -353,20 +353,7 @@ Then tell VS Code where R is on your computer:
 
 **Configuration:**
 
-How you set this up depends on whether you installed Strawberry Perl:
-
-- **With Perl:** there is nothing to change. LaTeX Workshop uses `latexmk` by default, which also takes care of bibliographies.
-- **Without Perl:** the default recipe will fail, so replace it with recipes that call `pdflatex` directly. Press `Ctrl + Shift + P`, choose **Preferences: Open User Settings (JSON)**, and add this inside the outer braces (separate it from other settings with a comma):
-
-  ```json
-  "latex-workshop.latex.recipes": [
-      { "name": "pdflatex", "tools": ["pdflatex"] },
-      { "name": "pdflatex + bibtex",
-        "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"] }
-  ]
-  ```
-
-  The first recipe is the default. When your document has BibTeX citations, press `Ctrl + Shift + P`, choose **LaTeX Workshop: Build with recipe**, and pick the second one.
+There is nothing to change. LaTeX Workshop uses `latexmk` by default, which runs on the Strawberry Perl you installed in Section 7 and also takes care of bibliographies.
 
 **Compiling and viewing:** open a `.tex` file and save it. LaTeX Workshop compiles it automatically whenever the file changes. Press `Ctrl + Alt + B` to compile manually and `Ctrl + Alt + V` to open the PDF inside VS Code.
 

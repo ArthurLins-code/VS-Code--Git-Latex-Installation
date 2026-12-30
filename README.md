@@ -11,7 +11,7 @@ A complete, step-by-step setup manual for Windows users who want to build a work
 3. **GitHub Desktop** — a visual interface for Git.
 4. **Visual Studio Code** — your editor.
 5. **MiKTeX** — the LaTeX distribution that compiles `.tex` files into PDFs.
-6. **Strawberry Perl** *(recommended)* — runs `latexmk`, the default LaTeX build tool in VS Code.
+6. **Strawberry Perl** — runs `latexmk`, the default LaTeX build tool in VS Code.
 7. **VS Code extensions** — support for R, LaTeX, Git, Markdown, and spell-checking.
 
 Follow the sections in order the first time, since later ones build on earlier ones. If you already have a tool, skip its section.
