@@ -1,0 +1,85 @@
+% Visual style for the setup guide (compiled with Pandoc + XeLaTeX)
+\usepackage[default]{sourcesanspro}
+\usepackage[scale=0.92]{sourcecodepro}
+\usepackage{tikz,fontawesome5,titlesec,fancyhdr,needspace,xurl,enumitem,tocloft}
+\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fvextra}
+
+\definecolor{navy}{HTML}{12263F}
+\definecolor{accent}{HTML}{0F7B8A}
+\definecolor{sun}{HTML}{F2B84B}
+\definecolor{ink}{HTML}{25303B}
+\definecolor{muted}{HTML}{66737F}
+\definecolor{codebg}{HTML}{F4F6F8}
+\definecolor{notebg}{HTML}{EAF5F6}
+\usepackage[document]{ragged2e}
+\AtBeginDocument{\color{ink}}
+
+% --- headings
+\titleformat{\section}{\needspace{8\baselineskip}\Large\bfseries\color{navy}}
+  {\colorbox{accent}{\color{white}\,\thesection\,}}{0.6em}{}[\vspace{3pt}{\color{accent!35}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.2em}{0.9em}
+\titleformat{\subsection}{\needspace{5\baselineskip}\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.4em}
+
+% --- running header and footer
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{muted}VS Code, Git, and LaTeX on Windows}
+\fancyhead[R]{\small\color{muted}Arthur Lins de Vasconcellos}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+% --- table of contents
+\renewcommand{\cfttoctitlefont}{\LARGE\bfseries\color{navy}}
+\renewcommand{\cftsecfont}{\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
+\setlength{\cftbeforesecskip}{3.5pt}
+\setlength{\cftsecnumwidth}{1.8em}
+\setlength{\cftsubsecindent}{1.8em}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\renewcommand{\cftsubsecleader}{\hfill}
+\AtBeginDocument{\let\plaintoc\tableofcontents
+  \renewcommand{\tableofcontents}{{\linespread{0.93}\selectfont\plaintoc}\clearpage}}
+\setlength{\cftsubsecnumwidth}{2.8em}
+
+% --- notes, code
+\newtcolorbox{notebox}{breakable,enhanced,colback=notebg,coltext=ink,colframe=notebg,boxrule=0pt,arc=2pt,
+  borderline west={3pt}{0pt}{accent},left=12pt,right=10pt,top=7pt,bottom=7pt,before skip=10pt,after skip=12pt}
+\newcommand{\noteicon}{{\color{accent}\faInfoCircle}\enspace}
+\AtBeginDocument{%
+  \renewenvironment{Shaded}{\begin{tcolorbox}[breakable,enhanced,colback=codebg,colframe=codebg!88!black,
+    boxrule=0.5pt,arc=3pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=8pt,after skip=10pt]}{\end{tcolorbox}}%
+  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\small}%
+}
+\let\plaintexttt\texttt
+\renewcommand{\texttt}[1]{{\color{accent!75!black}\plaintexttt{#1}}}
+
+% --- cover (replaces the default title block)
+\newcommand{\chip}[2]{\tikz[baseline=(c.base)]\node[c/.style={},draw=white!45,rounded corners=9pt,inner xsep=9pt,inner ysep=6pt,text=white,font=\small](c){#1\enspace #2};}
+\AtBeginDocument{\renewcommand{\maketitle}{%
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \foreach \r in {3,4.4,5.8,7.2,8.6}
+      \draw[accent,line width=1.1pt,opacity=0.55] (current page.north east) circle (\r cm);
+  \end{scope}
+  \node[anchor=north west,text=sun,font=\bfseries] at ($(current page.north west)+(2.3,-7.6)$) {A COMPLETE BEGINNER'S GUIDE};
+  \node[anchor=north west,text=white,align=left,font=\bfseries\fontsize{38}{45}\selectfont]
+    at ($(current page.north west)+(2.2,-8.4)$) {Setting Up\\VS Code, Git,\\and LaTeX\\on Windows};
+  \node[anchor=north west,text=white!80!navy,align=flush left,text width=11cm,font=\large]
+    at ($(current page.north west)+(2.2,-15.6)$) {Step-by-step installation for academic researchers with no command-line experience};
+  \node[anchor=north west] at ($(current page.north west)+(2.2,-17.6)$)
+    {\chip{\faCode}{VS Code}\ \ \chip{\faGit*}{Git}\ \ \chip{\faGithub}{GitHub}\ \ \chip{\faFile*}{LaTeX}\ \ \chip{\faChartBar}{R}};
+  \fill[sun] ($(current page.south west)+(2.3,5.6)$) rectangle ++(1.6,0.09);
+  \node[anchor=north west,text=white,font=\bfseries\LARGE] at ($(current page.south west)+(2.2,5.2)$) {Arthur Lins de Vasconcellos};
+  \node[anchor=north west,text=white!80!navy,font=\large] at ($(current page.south west)+(2.2,4.2)$) {PhD Student in Economics, PUC-Rio};
+  \node[anchor=north west,text=white!80!navy] at ($(current page.south west)+(2.2,3.2)$)
+    {\href{https://github.com/ArthurLins-code}{\color{white!80!navy}\faGithub\enspace github.com/ArthurLins-code}};
+\end{tikzpicture}
+\end{titlepage}}}

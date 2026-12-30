@@ -426,7 +426,7 @@ Now that everything is installed, let's put it to use. These three short tutoria
 3. Click the **URL** tab.
 4. Paste the following URL into the "Repository URL" field — this is a small public test repository:
    ```
-   https://github.com/github/hello-world
+   https://github.com/octocat/Hello-World
    ```
 5. Under "Local Path," choose a folder on your computer where you want to save it (for example, `C:\Users\YourName\Documents\GitHub`).
 6. Click **Clone**. GitHub Desktop will download the repository.
@@ -500,7 +500,11 @@ If the package still cannot be found, try running the MiKTeX update first (Updat
 **Solution:**
 
 1. Make sure you are signed in to GitHub Desktop. Open GitHub Desktop and check **File > Options > Accounts**.
-2. In PowerShell, try running:
+2. Check your login with the GitHub CLI (`gh`), a separate tool. If you do not have it yet, install it from PowerShell, then close and reopen the window:
+   ```powershell
+   winget install --id GitHub.cli
+   ```
+   Then run:
    ```powershell
    gh auth status
    ```
